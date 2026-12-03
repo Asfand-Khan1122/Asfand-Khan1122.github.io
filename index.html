@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Asfand Yar Khan | Senior SQA Engineer, QA Lead, Release Manager & Digital Content Writer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#05070E',
+            cardObsidian: '#0B1020',
+            accentIndigo: '#6366F1',
+            accentEmerald: '#10B981',
+            accentAmber: '#F59E0B',
+            accentCyan: '#06B6D4',
+          },
+          animation: {
+            'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'aurora': 'aurora 14s ease infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            aurora: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(25px, -20px) scale(1.06)' },
+              '66%': { transform: 'translate(-20px, 15px) scale(0.96)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #05070E;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+
+    /* Cyberpunk-Aurora Subtle Grid */
+    .bg-aurora-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+    }
+
+    /* Luxury Glassmorphism Panels */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(13, 19, 38, 0.84) 0%, rgba(8, 12, 24, 0.9) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      box-shadow: 0 14px 38px -12px rgba(99, 102, 241, 0.28), 0 0 20px -6px rgba(16, 185, 129, 0.18);
+    }
+
+    /* Electric Indigo -> Emerald -> Amber Gradient Text */
+    .text-aurora-gradient {
+      background: linear-gradient(135deg, #818CF8 0%, #34D399 52%, #FBBF24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Interactive Cursor Glow */
+    #cursor-glow {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.13) 0%, rgba(16, 185, 129, 0.06) 42%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366F1;
+    }
+
+    /* Typing cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background: linear-gradient(to bottom, #818CF8, #34D399);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-aurora-grid antialiased selection:bg-indigo-500/30 selection:text-emerald-200">
+
+  <!-- Interactive Ambient Glow Cursor -->
+  <div id="cursor-glow" class="hidden md:block"></div>
+
+  <!-- Cyberpunk-Aurora Ambient Orbs -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-36 -left-36 w-[28rem] h-[28rem] bg-indigo-600/15 rounded-full blur-3xl animate-aurora"></div>
+    <div class="absolute top-1/3 -right-36 w-[28rem] h-[28rem] bg-emerald-500/12 rounded-full blur-3xl animate-aurora" style="animation-delay: -4s;"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[26rem] h-[26rem] bg-amber-500/10 rounded-full blur-3xl animate-aurora" style="animation-delay: -8s;"></div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-panel border-emerald-500/50 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <span id="toast-message" class="text-sm font-medium text-slate-100">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-emerald-400 to-amber-400 p-[1.5px] shadow-lg shadow-indigo-500/20">
+            <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center font-mono font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400 group-hover:text-white transition">
+              AK
+            </div>
+          </div>
+          <div>
+            <span class="font-bold text-slate-100 tracking-tight block leading-none">Asfand Yar Khan</span>
+            <span class="text-[11px] font-mono text-emerald-400 tracking-wider uppercase">SQA Lead • ERP • Content</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+          <a href="#expertise" class="hover:text-emerald-400 transition flex items-center gap-1.5"><i class="fa-solid fa-crown text-xs text-indigo-400"></i> Leadership</a>
+          <a href="#erp-deepdive" class="hover:text-emerald-400 transition flex items-center gap-1.5"><i class="fa-solid fa-cubes text-xs text-emerald-400"></i> ERP Products</a>
+          <a href="#projects" class="hover:text-emerald-400 transition flex items-center gap-1.5"><i class="fa-solid fa-rocket text-xs text-amber-400"></i> Projects</a>
+          <a href="#automation" class="hover:text-emerald-400 transition flex items-center gap-1.5"><i class="fa-solid fa-code text-xs text-indigo-400"></i> QA Stack & AI</a>
+          <a href="#credentials" class="hover:text-emerald-400 transition flex items-center gap-1.5"><i class="fa-solid fa-laptop-code text-xs text-emerald-400"></i> Code & Career</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <a href="https://wa.me/923211708428" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i>
+            <span class="hidden sm:inline">WhatsApp</span>
+          </a>
+          <a href="https://www.linkedin.com/in/asfand-khan-601498229/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/40 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-brands fa-linkedin text-sm text-indigo-400"></i>
+            <span class="hidden sm:inline">LinkedIn</span>
+          </a>
+          <a href="https://github.com/Asfand-Khan1122" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-600/40 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-brands fa-github text-sm text-white"></i>
+            <span class="hidden sm:inline">GitHub</span>
+          </a>
+          <a href="#contact" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-emerald-500 to-amber-500 hover:opacity-95 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-indigo-500/25 transition">
+            Hire Me
+          </a>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl bg-slate-900/90 text-slate-200 border border-indigo-500/30">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-indigo-500/20 bg-obsidian/95 px-4 pt-3 pb-5 space-y-2">
+      <a href="#expertise" class="mobile-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-indigo-500/10 hover:text-emerald-400"><i class="fa-solid fa-crown w-5 text-indigo-400"></i> Leadership & Roles</a>
+      <a href="#erp-deepdive" class="mobile-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-indigo-500/10 hover:text-emerald-400"><i class="fa-solid fa-cubes w-5 text-emerald-400"></i> 18 Individual ERP Modules</a>
+      <a href="#projects" class="mobile-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-indigo-500/10 hover:text-emerald-400"><i class="fa-solid fa-rocket w-5 text-amber-400"></i> Flagship Projects</a>
+      <a href="#automation" class="mobile-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-indigo-500/10 hover:text-emerald-400"><i class="fa-solid fa-code w-5 text-indigo-400"></i> QA Methodologies, Stack & AI</a>
+      <a href="#credentials" class="mobile-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-indigo-500/10 hover:text-emerald-400"><i class="fa-solid fa-laptop-code w-5 text-emerald-400"></i> Computer Languages & Career</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section class="pt-12 pb-20 lg:pt-20 lg:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/35 text-indigo-200 text-xs font-mono">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Lahore, Pakistan • 70+ Products Tested • USA, Gulf (GCC) & Pakistan</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Muhammad <span class="text-aurora-gradient">Asfand Yar Khan</span>
+          </h1>
+
+          <!-- Animated Role Typewriter with Icon -->
+          <div class="flex items-center gap-2.5 text-base sm:text-xl font-mono text-slate-200 min-h-[34px]">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs shrink-0">
+              <i class="fa-solid fa-terminal"></i>
+            </span>
+            <div>
+              <span id="typed-role" class="text-emerald-300 font-semibold">Senior SQA Engineer & QA Lead</span><span class="cursor-blink"></span>
+            </div>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#erp-deepdive" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 via-emerald-500 to-amber-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-indigo-500/25 hover:scale-[1.02] transition flex items-center gap-2">
+              <i class="fa-solid fa-cubes"></i> Explore 18 Individual ERP Products
+            </a>
+            <a href="#automation" class="px-6 py-3.5 rounded-xl glass-panel text-slate-100 font-semibold text-sm hover:border-indigo-400 transition flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-amber-400"></i> Testing Techniques & AI Builds
+            </a>
+          </div>
+
+          <!-- Direct Social & Contact Strip (GitHub, LinkedIn, Gmail, WhatsApp) -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <a href="https://github.com/Asfand-Khan1122" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl glass-panel text-xs font-mono text-slate-200 hover:border-white/50 transition flex items-center gap-2">
+              <i class="fa-brands fa-github text-white text-sm"></i> github.com/Asfand-Khan1122
+            </a>
+            <a href="https://www.linkedin.com/in/asfand-khan-601498229/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl glass-panel text-xs font-mono text-indigo-300 hover:border-indigo-400 transition flex items-center gap-2">
+              <i class="fa-brands fa-linkedin text-indigo-400 text-sm"></i> LinkedIn
+            </a>
+            <a href="mailto:asfandsqa@gmail.com" class="px-3.5 py-2 rounded-xl glass-panel text-xs font-mono text-cyan-300 hover:border-cyan-400 transition flex items-center gap-2">
+              <i class="fa-solid fa-envelope text-cyan-400 text-sm"></i> <span id="display-email">asfandsqa@gmail.com</span>
+            </a>
+            <a href="https://wa.me/923211708428" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl glass-panel text-xs font-mono text-emerald-300 hover:border-emerald-400 transition flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i> +92 321 1708428
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Animated QA Telemetry / Live Automation Console -->
+        <div class="lg:col-span-5 animate-float">
+          <div class="glass-panel rounded-2xl p-6 border-indigo-500/35 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-indigo-500/20 pb-4 mb-5">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 font-mono text-xs text-slate-300">telemetry_suite_runner.py</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-[11px] border border-emerald-500/35 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> 70+ PROJECTS
+              </span>
+            </div>
+
+            <!-- Live Automation Telemetry Output -->
+            <div class="font-mono text-xs space-y-2.5 bg-obsidian/90 p-4 rounded-xl border border-indigo-500/20 text-slate-300">
+              <div class="text-indigo-400 flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-amber-400"></i>
+                <span># Smoke • Sanity • Flaky Fix • Regression & DB QA</span>
+              </div>
+              <div class="flex justify-between"><span><span class="text-emerald-400">✔</span> 5,000+ Automated Suites</span> <span class="text-emerald-400">PASS (0 Flaky)</span></div>
+              <div class="flex justify-between"><span><span class="text-emerald-400">✔</span> 15,000+ Core & Edge Cases</span> <span class="text-indigo-300">100% Mapped</span></div>
+              <div class="flex justify-between"><span><span class="text-emerald-400">✔</span> SQL Ledger & API Assertions</span> <span class="text-amber-300">200 OK</span></div>
+              <div class="flex justify-between"><span><span class="text-emerald-400">✔</span> Figma UI/UX Pixel Audits</span> <span class="text-cyan-300">Verified</span></div>
+              <div class="flex justify-between"><span><span class="text-emerald-400">✔</span> AI Prompt QA Workflows</span> <span class="text-emerald-400">+70% Speed</span></div>
+            </div>
+
+            <!-- Release Readiness Bar -->
+            <div class="mt-4 p-3.5 rounded-xl bg-obsidian/80 border border-indigo-500/20">
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <span class="font-semibold text-slate-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-shield-check text-emerald-400"></i> Production Release Gate
+                </span>
+                <span class="font-mono font-bold text-emerald-400">99.8% Defect-Free</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-indigo-500 via-emerald-400 to-amber-400 rounded-full" style="width: 99.8%"></div>
+              </div>
+            </div>
+
+            <!-- Animated CV Impact Counters -->
+            <div id="counters-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+              <div class="bg-obsidian/85 border border-indigo-500/25 rounded-xl p-2.5 text-center">
+                <div class="text-lg sm:text-xl font-extrabold text-indigo-400 counter" data-target="70" data-suffix="+">70+</div>
+                <div class="text-[10px] text-slate-400 mt-0.5 leading-tight">Products & Projects</div>
+              </div>
+              <div class="bg-obsidian/85 border border-emerald-500/25 rounded-xl p-2.5 text-center">
+                <div class="text-lg sm:text-xl font-extrabold text-emerald-400 counter" data-target="5000" data-suffix="+">5,000+</div>
+                <div class="text-[10px] text-slate-400 mt-0.5 leading-tight">Automated Cases</div>
+              </div>
+              <div class="bg-obsidian/85 border border-amber-500/25 rounded-xl p-2.5 text-center">
+                <div class="text-lg sm:text-xl font-extrabold text-amber-400 counter" data-target="15000" data-suffix="+">15,000+</div>
+                <div class="text-[10px] text-slate-400 mt-0.5 leading-tight">Manual Cases</div>
+              </div>
+              <div class="bg-obsidian/85 border border-cyan-500/25 rounded-xl p-2.5 text-center">
+                <div class="text-lg sm:text-xl font-extrabold text-cyan-400 counter" data-target="70" data-suffix="%+">70%+</div>
+                <div class="text-[10px] text-slate-400 mt-0.5 leading-tight">AI QA Gain</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. LEADERSHIP, CLIENT HANDLING & CONTENT STRATEGY -->
+    <section id="expertise" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400">
+          <i class="fa-solid fa-sparkles text-amber-400"></i> Multi-Disciplinary Excellence
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">QA Leadership, Release Governance & Content Strategy</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          Combining enterprise software quality engineering, international client leadership, and persuasive digital content writing.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Pillar 1 -->
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/35 flex items-center justify-center text-indigo-400 text-xl mb-5">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Senior SQA Engineer</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+            End-to-end validation of ERP accounting, FBR tax engines, AI apps, REST APIs, and mobile/web games.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-400"></i> Suite-Wise Test Case Design</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-400"></i> Playwright + Python API & UI</li>
+          </ul>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 text-xl mb-5">
+            <i class="fa-solid fa-users-gear"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">QA Lead & Client Liaison</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+            Direct requirement discovery, UAT leadership, and client training across Pakistan, Gulf (GCC), and USA.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> National & USA/GCC Clients</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> ERP Admin & Staff Onboarding</li>
+          </ul>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 text-xl mb-5">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Release Manager SQA</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+            Controlled Go/No-Go production rollouts backed by TestNG priority suites and audit trail sign-offs.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Multi-Tenant Rollout Gates</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Zero-Downtime Cutover QA</li>
+          </ul>
+        </div>
+
+        <!-- Pillar 4: Digital Content Writer -->
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/35 flex items-center justify-center text-cyan-400 text-xl mb-5">
+            <i class="fa-solid fa-feather-pointed"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Digital Content Writer</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+            Crafting high-impact SaaS product copy, ERP user manuals, technical blogs, Use Cases, and release communications.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Technical & SaaS Copywriting</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> SOPs, Use Cases & Release Docs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ENTERPRISE CLOUD ERP & AI PRODUCT SUITE (18 INDIVIDUAL PRODUCTS) -->
+    <section id="erp-deepdive" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-400">
+            <i class="fa-solid fa-cubes text-emerald-400"></i> Domain Mastery • Gulf (GCC) & Pakistan
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">18 Individual Enterprise ERP & AI Products</h2>
+          <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-2xl">
+            Suite-wise test coverage, SQL ledger verification, and functional automation across multi-tenant ERP accounting, FBR invoicing, CRM, Poultry, Manufacturing, and AI analytics.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2">
+          <button data-erp-filter="all" class="erp-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-500 to-emerald-500 text-slate-950 shadow-md transition flex items-center gap-1.5">
+            <i class="fa-solid fa-layer-group"></i> All 18 Products
+          </button>
+          <button data-erp-filter="finance" class="erp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 hover:text-white border border-indigo-500/30 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-scale-balanced text-emerald-400"></i> Finance & FBR
+          </button>
+          <button data-erp-filter="operations" class="erp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 hover:text-white border border-indigo-500/30 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-boxes-stacked text-indigo-400"></i> Supply & Ops
+          </button>
+          <button data-erp-filter="verticals" class="erp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 hover:text-white border border-indigo-500/30 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-store text-amber-400"></i> CRM, Poultry & Retail
+          </button>
+          <button data-erp-filter="ai" class="erp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 hover:text-white border border-indigo-500/30 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-robot text-cyan-400"></i> AI & Mobile Apps
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic 18-Card Grid -->
+      <div id="erp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 4. FLAGSHIP PROJECTS & CASE STUDIES -->
+    <section id="projects" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-400">
+            <i class="fa-solid fa-rocket text-indigo-400"></i> Shipped Quality Portfolio
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Flagship Projects & QA Case Studies</h2>
+          <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-2xl">
+            Click any project card to inspect full scope, QA automation strategy, and measurable business impact across ERP, Gaming, USA Fintech, and Mobile Commerce.
+          </p>
+        </div>
+
+        <!-- Project Filters -->
+        <div class="flex flex-wrap gap-2">
+          <button data-proj-filter="all" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-500 text-white transition">All Projects</button>
+          <button data-proj-filter="erp" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 border border-indigo-500/30 hover:text-white transition">Cloud ERP</button>
+          <button data-proj-filter="gaming" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 border border-indigo-500/30 hover:text-white transition">Gaming & EdTech</button>
+          <button data-proj-filter="fintech" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 border border-indigo-500/30 hover:text-white transition">USA Fintech & CRM</button>
+          <button data-proj-filter="ecommerce" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 border border-indigo-500/30 hover:text-white transition">E-Commerce & Ads</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 5. FULL CV TESTING METHODOLOGIES, QA TYPES, AI PROMPT ENGINEERING & TECH STACK -->
+    <section id="automation" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400">
+          <i class="fa-solid fa-microchip text-indigo-400"></i> Complete CV Technical Arsenal
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Testing Paradigms, Vibe Coding LLM Builds & Tech Stack</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          70+ products tested, 5,000+ automated test cases, and 15,000+ core, edge, database & API test cases using Black Box, Grey Box, White Box & AI Vibe Coding workflows.
+        </p>
+      </div>
+
+      <!-- Featured Testing Paradigms: Black Box, Grey Box, White Box & Vibe Coding LLM Builds -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+        <!-- Black Box Testing -->
+        <div class="glass-panel rounded-2xl p-6 border-indigo-500/35">
+          <div class="w-11 h-11 rounded-xl bg-slate-900 border border-indigo-500/40 text-indigo-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-cube"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Black Box Testing</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-3">
+            Validating end-to-end software behavior strictly from the end-user & business specification perspective without inspecting internal code—focusing on inputs, outputs, UI flows, and FBR/ERP rules.
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+            <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">Equivalence Partitioning</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">Boundary Value Analysis</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">Decision Tables</span>
+          </div>
+        </div>
+
+        <!-- Grey Box Testing -->
+        <div class="glass-panel rounded-2xl p-6 border-emerald-500/35">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Grey Box Testing</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-3">
+            Combining user-level UI/API execution with deep visibility into SQL Server (SSMS) schemas, database tables, JSON payloads, session tokens, and system architecture logs to pinpoint root causes.
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">SQL Ledger Audits</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">REST Payload Inspection</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">State Transition</span>
+          </div>
+        </div>
+
+        <!-- White Box Testing -->
+        <div class="glass-panel rounded-2xl p-6 border-cyan-500/35">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-code-branch"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">White Box & Automation Code</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-3">
+            Inspecting DOM trees, API routes, stored procedures, and writing clean, modular Page Object Model (POM) automation suites with code-level assertions and branch coverage.
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+            <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">POM Architecture</span>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">API Contract Checks</span>
+            <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">Stored Proc QA</span>
+          </div>
+        </div>
+
+        <!-- Vibe Coding & Local LLM QA Builds -->
+        <div class="glass-panel rounded-2xl p-6 border-amber-500/40">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center text-lg mb-4">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">Vibe Coding & Local LLM Builds</h3>
+          <p class="text-xs text-slate-400 leading-relaxed mb-3">
+            Rapidly engineering custom QA automation utilities, Playwright/Python harnesses, synthetic test-data generators, and interactive web tools via AI Vibe Coding and local LLMs (Ollama).
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">AI Vibe Coding</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Local LLM (Ollama)</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Prompt Engineering</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: Core QA Methodologies & Testing Techniques -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 border-indigo-500/35">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/35 text-indigo-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-vials"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">Comprehensive Testing Techniques</h3>
+              <span class="text-xs font-mono text-indigo-300">15,000+ Core, Edge, DB & Regression Cases</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-indigo-500/35 text-xs font-mono text-indigo-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-cube text-indigo-400"></i> Black Box & Grey Box
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-emerald-500/30 text-xs font-mono text-emerald-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-fire text-amber-400"></i> Smoke & Sanity Testing
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-amber-500/30 text-xs font-mono text-amber-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate text-indigo-400"></i> Regression Testing
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-rose-500/30 text-xs font-mono text-rose-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-wrench text-rose-400"></i> Flaky Test Stabilization
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-cyan-500/30 text-xs font-mono text-cyan-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-bullseye text-cyan-400"></i> Equivalence & Boundary (BVA)
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-indigo-500/30 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-diagram-project text-indigo-400"></i> Decision Table & State Transition
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-emerald-500/30 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-database text-emerald-400"></i> Database & SQL Integrity QA
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-amber-500/30 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-plug text-amber-400"></i> REST API & Contract Testing
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-cyan-500/30 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-compass text-cyan-400"></i> Exploratory & Error Guessing
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-indigo-500/30 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-user-check text-indigo-400"></i> UAT, E2E & Compatibility QA
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Eliminated flaky test failures through deterministic waits, isolated test data, and priority-driven Smoke, Sanity, and full Regression gates across 70+ shipped applications.
+          </p>
+        </div>
+
+        <!-- Card 2: Automation, API & Database Engineering (5,000+ Automated Cases) -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 border-emerald-500/35">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">Automation, API & SQL Database Stack</h3>
+              <span class="text-xs font-mono text-emerald-300">5,000+ Automated UI, API & Regression Cases</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-emerald-500/20">
+              <div class="font-bold text-emerald-300 flex items-center gap-2"><i class="fa-brands fa-python text-amber-400"></i> Playwright (Python & Codegen)</div>
+              <p class="text-slate-400 mt-1">5,000+ automated UI & API response assertions, Pytest fixtures, and zero-flaky parallel runs.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-indigo-500/20">
+              <div class="font-bold text-indigo-300 flex items-center gap-2"><i class="fa-solid fa-globe text-cyan-400"></i> Selenium WebDriver & TestNG</div>
+              <p class="text-slate-400 mt-1">Java/Python cross-browser suites with TestNG test prioritization (P0/P1 critical flows).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-amber-500/20">
+              <div class="font-bold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-server text-emerald-400"></i> SQL Server (SSMS) & DB QA</div>
+              <p class="text-slate-400 mt-1">Complex SQL joins, stored procedure validation, GL ledger reconciliation & stock audit cases.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-cyan-500/20">
+              <div class="font-bold text-cyan-300 flex items-center gap-2"><i class="fa-solid fa-paper-plane text-indigo-400"></i> Postman, REST API & JMeter</div>
+              <p class="text-slate-400 mt-1">RESTful API contract/response cases, FBR fiscal payload checks, and JMeter load testing.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Prompt Engineering for QA & Figma UI/UX Testing -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 border-amber-500/35">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">AI Prompt Engineering & Figma UI/UX QA</h3>
+              <span class="text-xs font-mono text-amber-300">+70% QA Efficiency • Pixel-Perfect Audits</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-amber-500/25">
+              <div class="font-bold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-brain text-indigo-400"></i> Prompt Engineering for QA</div>
+              <p class="text-slate-400 mt-1">Designing structured AI prompts & local LLM (Ollama) workflows to generate edge-case test suites, synthetic data, and root-cause bug reports 70% faster.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-pink-500/25">
+              <div class="font-bold text-pink-300 flex items-center gap-2"><i class="fa-brands fa-figma text-pink-400"></i> Figma UI/UX Design Verification</div>
+              <p class="text-slate-400 mt-1">Pixel-perfect UI/UX inspection comparing live Web/Mobile builds against Figma prototypes—typography, spacing, responsive breakpoints, and user journeys.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-cyan-500/25">
+              <div class="font-bold text-cyan-300 flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-emerald-400"></i> BrowserStack & Cross-Device</div>
+              <p class="text-slate-400 mt-1">Real-device Android, iOS, and multi-browser matrix verification for mobile POS, games, and consumer portals.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-indigo-500/25">
+              <div class="font-bold text-indigo-300 flex items-center gap-2"><i class="fa-solid fa-feather-pointed text-amber-400"></i> Digital Content & Technical Copy</div>
+              <p class="text-slate-400 mt-1">Crafting crisp SaaS product content, ERP user manuals, SOPs, Use Cases, and stakeholder release communications.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: QA Governance, Test Management & SQA Documentation Vault -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 border-cyan-500/35">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">Test Management Tools & SQA Artifacts</h3>
+              <span class="text-xs font-mono text-cyan-300">Agile Governance & Audit Documentation</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-indigo-500/25 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-brands fa-jira text-indigo-400"></i> Jira
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-emerald-500/25 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-list-check text-emerald-400"></i> TestRail
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-amber-500/25 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-check-to-slot text-amber-400"></i> ClickUp
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-cyan-500/25 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-brands fa-trello text-cyan-400"></i> Trello
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-obsidian/90 border border-orange-500/25 text-xs font-mono text-slate-200 flex items-center gap-1.5">
+              <i class="fa-brands fa-git-alt text-orange-400"></i> Git & GitHub
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+            <div class="flex items-center gap-2 p-2.5 rounded-lg bg-obsidian/80 border border-indigo-500/20">
+              <i class="fa-solid fa-diagram-next text-indigo-400"></i> Business Use Cases & BRDs
+            </div>
+            <div class="flex items-center gap-2 p-2.5 rounded-lg bg-obsidian/80 border border-emerald-500/20">
+              <i class="fa-solid fa-folder-tree text-emerald-400"></i> Suite-Wise Test Plans & Cases
+            </div>
+            <div class="flex items-center gap-2 p-2.5 rounded-lg bg-obsidian/80 border border-amber-500/20">
+              <i class="fa-solid fa-table-cells text-amber-400"></i> Traceability Matrix (RTM)
+            </div>
+            <div class="flex items-center gap-2 p-2.5 rounded-lg bg-obsidian/80 border border-rose-500/20">
+              <i class="fa-solid fa-bug text-rose-400"></i> RCA Defect & Release Sign-Offs
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMPUTER & PROGRAMMING LANGUAGES + CAREER EXPERIENCE & EDUCATION -->
+    <section id="credentials" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left 7 Cols: Computer & Programming Languages + Experience & Education -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Computer & Programming Languages Card (ONLY Programming/Technical Languages) -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-7 border-indigo-500/35">
+            <div class="flex items-center gap-3.5 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/35 text-indigo-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white">Computer & Programming Languages</h3>
+                <p class="text-xs text-slate-400">Core coding, query, scripting & API schema languages from CV</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <!-- Python -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-amber-500/30 hover:border-amber-400 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-white text-sm flex items-center gap-2">
+                    <i class="fa-brands fa-python text-amber-400 text-base"></i> Python
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-semibold">Automation</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden my-2">
+                  <div class="bg-gradient-to-r from-amber-400 to-yellow-300 h-full rounded-full" style="width: 95%"></div>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-snug">Playwright UI & REST API automation, Pytest suites & AI scripts.</p>
+              </div>
+
+              <!-- SQL (T-SQL) -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-emerald-500/30 hover:border-emerald-400 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-white text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-database text-emerald-400 text-base"></i> SQL (T-SQL)
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-semibold">Database QA</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden my-2">
+                  <div class="bg-gradient-to-r from-emerald-500 to-teal-300 h-full rounded-full" style="width: 96%"></div>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-snug">SSMS queries, multi-table joins, ledger & inventory verification.</p>
+              </div>
+
+              <!-- Java -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-rose-500/30 hover:border-rose-400 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-white text-sm flex items-center gap-2">
+                    <i class="fa-brands fa-java text-rose-400 text-base"></i> Java
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[10px] font-semibold">Selenium</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden my-2">
+                  <div class="bg-gradient-to-r from-rose-500 to-orange-400 h-full rounded-full" style="width: 88%"></div>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-snug">Selenium WebDriver OOP frameworks & TestNG suite execution.</p>
+              </div>
+
+              <!-- JavaScript -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-indigo-500/30 hover:border-indigo-400 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-white text-sm flex items-center gap-2">
+                    <i class="fa-brands fa-js text-yellow-300 text-base"></i> JavaScript
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-[10px] font-semibold">Web & API</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden my-2">
+                  <div class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-full rounded-full" style="width: 86%"></div>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-snug">DOM inspection, DevTools debugging & Postman test scripts.</p>
+              </div>
+
+              <!-- HTML5 & CSS3 -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-cyan-500/30 hover:border-cyan-400 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-white text-sm flex items-center gap-2">
+                    <i class="fa-brands fa-html5 text-orange-400 text-base"></i> HTML5 / CSS3
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-semibold">UI & Locators</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden my-2">
+                  <div class="bg-gradient-to-r from-cyan-500 to-blue-400 h-full rounded-full" style="width: 92%"></div>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-snug">XPath/CSS locator architecture, Figma UI checks & ERP print views.</p>
+              </div>
+
+              <!-- JSON & XML -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-purple-500/30 hover:border-purple-400 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-white text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-code text-purple-400 text-base"></i> JSON & XML
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono text-[10px] font-semibold">Payloads</span>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden my-2">
+                  <div class="bg-gradient-to-r from-purple-500 to-indigo-400 h-full rounded-full" style="width: 95%"></div>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-snug">REST API schema assertions & FBR digital invoicing payloads.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CV Experience & Education Timeline Card -->
+          <div class="glass-panel rounded-2xl p-6 sm:p-7">
+            <div class="flex items-center gap-3.5 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white">CV Experience & Education Timeline</h3>
+                <p class="text-xs text-slate-400">Proven industry leadership across ERP, UK Fintech, RegTech, Mobile/Gaming & Global Freelance</p>
+              </div>
+            </div>
+
+            <div class="space-y-3.5">
+              <!-- Role 1: FineX Cloud -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-indigo-500/30 hover:border-indigo-400/60 transition">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <h4 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-crown text-indigo-400"></i> Senior SQA Engineer & QA Lead / Release Manager
+                  </h4>
+                  <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 font-mono text-[11px] self-start sm:self-center">Oct 2023 – Present</span>
+                </div>
+                <p class="text-xs font-semibold text-emerald-300 mt-1">FineX Cloud (finexcloud.com) • Lahore, PK & Birmingham, UK</p>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Leading QA architecture, Playwright/Python automation, SQL Server auditing, FBR digital invoicing, multi-company domain architecture, client training, and release sign-off across 18+ ERP & AI modules.
+                </p>
+              </div>
+
+              <!-- Role 2: Cedar Financial (UK-Based) -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-amber-500/30 hover:border-amber-400/60 transition">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <h4 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-earth-europe text-amber-400"></i> SQA & Automation Engineer (UK-Based Remote)
+                  </h4>
+                  <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 font-mono text-[11px] self-start sm:self-center">Apr 2025 – Mar 2026</span>
+                </div>
+                <p class="text-xs font-semibold text-amber-300 mt-1">Cedar Financial (cedarfinancial.com) • United Kingdom (Remote)</p>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Conducted end-to-end functional, API, and regression testing for UK-based financial debt recovery solutions, Collectware (collectco.ai) CRM, Consumer Portal revamp, Emily AI virtual agent, and AI lead-scraping workflows.
+                </p>
+              </div>
+
+              <!-- Role 3: Programmers Force -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-purple-500/30 hover:border-purple-400/60 transition">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <h4 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-fingerprint text-purple-400"></i> Quality Assurance Engineer
+                  </h4>
+                  <span class="px-2.5 py-0.5 rounded-md bg-purple-500/15 text-purple-300 font-mono text-[11px] self-start sm:self-center">RegTech & KYC</span>
+                </div>
+                <p class="text-xs font-semibold text-purple-300 mt-1">Programmers Force (programmersforce.com) • Lahore, Pakistan</p>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Tested high-compliance RegTech, Fintech, Identity Verification (3D liveness/KYC), and AML screening platforms using Black Box, Grey Box, REST API response automation, and edge-case validation.
+                </p>
+              </div>
+
+              <!-- Role 4: TecJaunt -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-emerald-500/30 hover:border-emerald-400/60 transition">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <h4 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i> Quality Assurance Engineer
+                  </h4>
+                  <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-[11px] self-start sm:self-center">Apr 2022 – Sep 2023</span>
+                </div>
+                <p class="text-xs font-semibold text-cyan-300 mt-1">TecJaunt (tecjaunt.com) • Lahore, Pakistan</p>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Executed web, Android, and iOS testing for Farosh e-commerce marketplace (farosh.pk), Gaming EDU Play children's learning app, Cricket World, and in-app ad monetization flows.
+                </p>
+              </div>
+
+              <!-- Role 5: Freelance SQA & AI Automation Consultant -->
+              <div class="p-4 rounded-xl bg-obsidian/85 border border-cyan-500/30 hover:border-cyan-400/60 transition">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <h4 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-laptop-code text-cyan-400"></i> Freelance SQA & AI Automation Consultant
+                  </h4>
+                  <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 font-mono text-[11px] self-start sm:self-center">Global Remote</span>
+                </div>
+                <p class="text-xs font-semibold text-cyan-300 mt-1">Independent Consultant • UK, USA & Gulf Clients</p>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  Delivered independent QA suites, Playwright/Python API & UI automation frameworks, Figma UI/UX verification, and Vibe Coding local LLM test harnesses for international fintech, e-commerce, and SaaS clients.
+                </p>
+              </div>
+
+              <!-- Education Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-indigo-500/20">
+                  <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                    <i class="fa-solid fa-graduation-cap text-indigo-400"></i> MCS in Information Technology
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">The Islamia University of Bahawalpur (2020–2022)</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-emerald-500/20">
+                  <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                    <i class="fa-solid fa-scroll text-emerald-400"></i> BSc in Information Technology
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">The Islamia University of Bahawalpur (2018–2020)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Direct Contact & Interactive WhatsApp/Inquiry Composer -->
+        <div id="contact" class="lg:col-span-5">
+          <div class="glass-panel rounded-2xl p-6 sm:p-8 h-full flex flex-col justify-between border-emerald-500/35">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-emerald-400">
+                <i class="fa-solid fa-paper-plane"></i> Connect Directly
+              </span>
+              <h3 class="text-2xl font-bold text-white mt-1">Start a Conversation</h3>
+              <p class="text-slate-400 text-sm mt-2">
+                Available for Senior SQA, QA Lead, Release Manager, ERP Testing, Playwright Automation, and Digital Content Writing projects.
+              </p>
+
+              <!-- Direct Action Cards -->
+              <div class="mt-5 space-y-3">
+                <!-- WhatsApp & Phone -->
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-emerald-500/30 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                      <i class="fa-brands fa-whatsapp text-lg"></i>
+                    </div>
+                    <div>
+                      <div class="text-[11px] text-slate-400">Phone & WhatsApp</div>
+                      <div id="contact-card-phone" class="text-sm font-mono font-semibold text-white">+92 321 1708428</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="copyText('03211708428', 'Phone number copied!')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">Copy</button>
+                    <a href="https://wa.me/923211708428" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400">Chat</a>
+                  </div>
+                </div>
+
+                <!-- Gmail Address -->
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-cyan-500/30 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                      <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                      <div class="text-[11px] text-slate-400">Gmail Address</div>
+                      <a id="contact-card-email" href="mailto:asfandsqa@gmail.com" class="text-sm font-mono text-white hover:text-cyan-300 transition">asfandsqa@gmail.com</a>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="copyText(document.getElementById('contact-card-email').innerText, 'Gmail copied!')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300">Copy</button>
+                    <button onclick="openEditContactModal()" class="text-xs px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300" title="Edit Gmail"><i class="fa-solid fa-pen"></i></button>
+                  </div>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-indigo-500/30 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                      <i class="fa-brands fa-linkedin-in text-lg"></i>
+                    </div>
+                    <div>
+                      <div class="text-[11px] text-slate-400">LinkedIn Profile</div>
+                      <div class="text-sm font-semibold text-white">asfand-khan-601498229</div>
+                    </div>
+                  </div>
+                  <a href="https://www.linkedin.com/in/asfand-khan-601498229/" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-500 text-white font-semibold hover:bg-indigo-400">Connect</a>
+                </div>
+
+                <!-- GitHub -->
+                <div class="p-3.5 rounded-xl bg-obsidian/85 border border-slate-600/40 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-slate-800 text-white flex items-center justify-center">
+                      <i class="fa-brands fa-github text-lg"></i>
+                    </div>
+                    <div>
+                      <div class="text-[11px] text-slate-400">GitHub Repositories</div>
+                      <div class="text-sm font-mono font-semibold text-white">Asfand-Khan1122</div>
+                    </div>
+                  </div>
+                  <a href="https://github.com/Asfand-Khan1122" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600/50 font-semibold">Explore</a>
+                </div>
+              </div>
+
+              <!-- Interactive Message Composer (Sends to WhatsApp or Copies) -->
+              <form id="contact-form" class="mt-5 space-y-3">
+                <input id="inq-name" type="text" required placeholder="Your Name / Company" class="w-full px-4 py-2.5 rounded-xl bg-obsidian/95 border border-indigo-500/25 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500" />
+                <select id="inq-service" class="w-full px-4 py-2.5 rounded-xl bg-obsidian/95 border border-indigo-500/25 focus:border-emerald-400 focus:outline-none text-sm text-slate-200">
+                  <option value="Senior SQA / QA Lead / Release Manager">Senior SQA / QA Lead / Release Manager</option>
+                  <option value="Enterprise ERP & FBR Testing">Enterprise ERP & FBR Testing</option>
+                  <option value="Playwright Python UI & API Automation">Playwright Python UI & API Automation</option>
+                  <option value="Digital Content Writing & Documentation">Digital Content Writing & Documentation</option>
+                </select>
+                <textarea id="inq-msg" rows="3" required placeholder="Write your project requirements or message..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian/95 border border-indigo-500/25 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500"></textarea>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                  <button type="submit" class="py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:opacity-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Send via WhatsApp
+                  </button>
+                  <button type="button" onclick="copyFormattedInquiry()" class="py-3 px-3 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-200 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i> Copy Inquiry
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Clean Social & Portfolio Links — No Copyright Notice) -->
+  <footer class="relative z-10 border-t border-indigo-500/20 bg-obsidian/95 py-8 px-4 sm:px-6 lg:px-8 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span><strong class="text-slate-200">Muhammad Asfand Yar Khan</strong> — Senior SQA Engineer, QA Lead, Release Manager & AI QA Builder</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://github.com/Asfand-Khan1122" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1.5">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/asfand-khan-601498229/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition flex items-center gap-1.5">
+          <i class="fa-brands fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="mailto:asfandsqa@gmail.com" class="hover:text-cyan-400 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-envelope"></i> Gmail
+        </a>
+        <a href="https://wa.me/923211708428" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> +92 321 1708428
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div class="glass-panel border-indigo-500/40 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-indigo-500/30 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- EDIT EMAIL MODAL -->
+  <div id="edit-contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div class="glass-panel border-indigo-500/40 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeEditContactModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-lg font-bold text-white flex items-center gap-2">
+        <i class="fa-solid fa-envelope-circle-check text-emerald-400"></i> Customize Email Address
+      </h3>
+      <p class="text-xs text-slate-400 mt-1">Update your displayed email address across the portfolio.</p>
+      <form id="edit-contact-form" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+          <input id="input-email" type="email" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-indigo-500/35 focus:border-emerald-400 focus:outline-none text-sm text-white font-mono" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditContactModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-emerald-500 text-slate-950 text-xs font-bold">Save Email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 18 INDIVIDUAL ERP & AI PRODUCTS DATA
+    //    (CRM & Poultry Management are 100% separate individual products)
+    // ==========================================
+    const erpModules = [
+      {
+        num: '01',
+        category: 'operations',
+        icon: 'fa-sitemap',
+        accent: 'indigo',
+        title: 'Head & Child Domain Architecture',
+        desc: 'Multi-tenant hierarchy provisioning, creating child domains, granular role-based access control (RBAC), and multi-company user governance.'
+      },
+      {
+        num: '02',
+        category: 'finance',
+        icon: 'fa-file-invoice-dollar',
+        accent: 'emerald',
+        title: 'FBR Digital Invoicing & Tax Reporting',
+        desc: 'Real-time FBR fiscal integration, automated tax slab validation, digital invoice generation, and regulatory compliance reporting.'
+      },
+      {
+        num: '03',
+        category: 'finance',
+        icon: 'fa-scale-balanced',
+        accent: 'emerald',
+        title: 'Core Financial Accounting',
+        desc: 'Multi-level Chart of Accounts (COA), Debit Notes, Credit Notes, General Ledger (GL) Vouchers, Profit & Loss, and Balance Sheet.'
+      },
+      {
+        num: '04',
+        category: 'operations',
+        icon: 'fa-boxes-stacked',
+        accent: 'indigo',
+        title: 'Inventory & Stock Chain Management',
+        desc: 'Multi-warehouse stock flows, batch/expiry tracking, and inter-branch transfers tailored for Gulf (GCC) and Pakistan industry standards.'
+      },
+      {
+        num: '05',
+        category: 'operations',
+        icon: 'fa-cart-shopping',
+        accent: 'indigo',
+        title: 'Procurement & Purchase Management',
+        desc: 'Vendor profiles, purchase requisitions, supplier quotations, Purchase Orders (POs), Goods Received Notes (GRNs), and vendor billing.'
+      },
+      {
+        num: '06',
+        category: 'operations',
+        icon: 'fa-handshake',
+        accent: 'indigo',
+        title: 'Sales & Order Management',
+        desc: 'Customer profiles, credit limits, price lists, quotations, sales orders, dispatch notes, invoicing, and accounts receivable.'
+      },
+      {
+        num: '07',
+        category: 'operations',
+        icon: 'fa-building-shield',
+        accent: 'amber',
+        title: 'Asset Management System',
+        desc: 'Fixed asset lifecycle tracking, automated depreciation schedules, department custody assignment, maintenance logs, and audit trails.'
+      },
+      {
+        num: '08',
+        category: 'operations',
+        icon: 'fa-microscope',
+        accent: 'emerald',
+        title: 'Quality Control (QC) Module',
+        desc: 'Raw material, in-process, and finished goods inspection checkpoints with configurable QA pass/fail tolerances and quarantine workflows.'
+      },
+      {
+        num: '09',
+        category: 'operations',
+        icon: 'fa-ship',
+        accent: 'cyan',
+        title: 'Import & Export Service Passes',
+        desc: 'Cross-border logistics documentation, gate & customs service passes, landed cost allocation, and international shipment tracking.'
+      },
+      {
+        num: '10',
+        category: 'verticals',
+        icon: 'fa-industry',
+        accent: 'amber',
+        title: 'Product Manufacturing & BOM',
+        desc: 'Multi-level Bill of Materials (BOM), production work orders, raw-to-finished conversion, batch costing, and shop-floor tracking.'
+      },
+      {
+        num: '11',
+        category: 'operations',
+        icon: 'fa-id-card-clip',
+        accent: 'indigo',
+        title: 'Human Resource Management (HRM)',
+        desc: 'Complete employee lifecycle, biometric attendance, shift rosters, leave policies, loan deductions, and automated payroll processing.'
+      },
+      {
+        num: '12',
+        category: 'verticals',
+        icon: 'fa-cash-register',
+        accent: 'emerald',
+        title: 'Point of Sale (POS) & Mobile POS',
+        desc: 'High-speed retail billing, barcode scanning, offline sync resilience, split payments, and cashier shift closing on Web & Mobile POS.'
+      },
+      {
+        num: '13',
+        category: 'verticals',
+        icon: 'fa-utensils',
+        accent: 'amber',
+        title: 'Restaurant & Mobile Restaurant Manager',
+        desc: 'Table & floor reservations, Kitchen Order Tickets (KOT), recipe costing, and real-time Mobile Restaurant Manager oversight.'
+      },
+      {
+        num: '14',
+        category: 'verticals',
+        icon: 'fa-users-viewfinder',
+        accent: 'indigo',
+        title: 'Customer Relationship Management (CRM)',
+        desc: 'Dedicated standalone CRM product for lead pipelines, customer 360° profiles, automated follow-ups, ticketing, and retention analytics.'
+      },
+      {
+        num: '15',
+        category: 'verticals',
+        icon: 'fa-egg',
+        accent: 'amber',
+        title: 'Poultry Management System',
+        desc: 'Dedicated standalone Poultry ERP product tracking flock lifecycle, feed conversion ratio (FCR), mortality logs, and farm-to-market costing.'
+      },
+      {
+        num: '16',
+        category: 'verticals',
+        icon: 'fa-store',
+        accent: 'cyan',
+        title: 'Multi-Company E-Commerce & Digital Portal',
+        desc: 'Unified B2B/B2C storefronts with customer & vendor self-service portals synchronized directly with multi-company ERP inventory.'
+      },
+      {
+        num: '17',
+        category: 'ai',
+        icon: 'fa-robot',
+        accent: 'cyan',
+        title: 'AI Demand Report Chatbot',
+        desc: 'Conversational AI assistant that queries live ERP ledgers and generates instant custom financial & operational reports on customer demand.'
+      },
+      {
+        num: '18',
+        category: 'ai',
+        icon: 'fa-chart-line',
+        accent: 'emerald',
+        title: 'AI Profit/Loss & Dynamic Rate Advisor App',
+        desc: 'Intelligent mobile/web analytics app analyzing real-time Profit & Loss trends and advising whether to increase or decrease product rates.'
+      }
+    ];
+
+    // ==========================================
+    // 2. FLAGSHIP PROJECTS & CASE STUDIES DATA
+    // ==========================================
+    const projects = [
+      {
+        id: 'finex-erp',
+        category: 'erp',
+        badge: 'Enterprise Cloud ERP',
+        badgeStyle: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35',
+        icon: 'fa-cubes',
+        title: 'Enterprise Cloud ERP Ecosystem (FineX Cloud)',
+        subtitle: '18+ Individual ERP & AI Products • Gulf & Pakistan Markets',
+        summary: 'Full end-to-end manual, API, database, and automated validation across 18+ ERP & AI modules including FBR invoicing, GL accounting, CRM, Poultry, Manufacturing, and AI Rate Advisor.',
+        tools: ['Playwright + Python', 'SQL Server (SSMS)', 'Postman API', 'TestNG', 'FBR Compliance'],
+        scope: 'Multi-company Head/Child domain architecture, FBR tax reporting, Chart of Accounts, Debit/Credit notes, Gulf & Pakistan stock chains, standalone CRM, standalone Poultry Management, POS, Restaurant, and AI BI apps.',
+        strategy: 'Authored modular suite-wise test cases covering every industry vertical; automated critical REST API payloads and UI regressions using Playwright with Python; verified ledger accuracy via SQL queries.',
+        impact: 'Achieved 100% suite coverage across 18 distinct products, eliminated financial reconciliation discrepancies, and delivered live client training across Pakistan and GCC.'
+      },
+      {
+        id: 'edu-play',
+        category: 'gaming',
+        badge: 'Kids Gaming & EdTech',
+        badgeStyle: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+        icon: 'fa-gamepad',
+        title: 'Gaming EDU Play (Children’s Learning Game App)',
+        subtitle: 'Web, Android & iOS • Interactive Gamified Education',
+        summary: 'Cross-platform Web, Android & iOS QA for an interactive gamified educational platform for kids, validating gameplay mechanics, audio/visual cues, and child-safe UX.',
+        tools: ['Android & iOS QA', 'Cross-Device Matrix', 'UI/UX Verification', 'Performance QA'],
+        scope: 'Interactive learning mini-games, touch gestures, voice/audio feedback cues, reward progression, and child-friendly navigation across tablets and smartphones.',
+        strategy: 'Executed exploratory and scripted gameplay suites across varied aspect ratios, verified frame-rate stability, offline asset caching, and zero-dead-end UX for young learners.',
+        impact: 'Delivered a smooth, crash-free 60 FPS educational gaming experience across Android, iOS, and Web browsers.'
+      },
+      {
+        id: 'cricket-world',
+        category: 'gaming',
+        badge: 'Sports Gaming',
+        badgeStyle: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+        icon: 'fa-baseball-bat-ball',
+        title: 'Cricket World (Sports Gaming Platform)',
+        subtitle: 'Real-Time Match Physics • Tournament & Scoring Engine',
+        summary: 'Functional, UI/UX, performance, and real-time match state testing for a competitive cricket gaming application.',
+        tools: ['Gameplay State QA', 'Stress & Memory QA', 'Mobile & Web', 'Bug RCA'],
+        scope: 'Batting/bowling timing mechanics, run-rate & wicket rules engine, tournament brackets, leaderboard sync, and in-game UI overlays.',
+        strategy: 'Simulated edge-case match states (super overs, duckworth/target chases, network interruptions) and ran prolonged match sessions to detect memory leaks or frame drops.',
+        impact: 'Ensured 100% accurate match scoring logic and responsive tournament progression under peak load.'
+      },
+      {
+        id: 'collectware-crm',
+        category: 'fintech',
+        badge: 'USA Freelance Client',
+        badgeStyle: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+        icon: 'fa-robot',
+        title: 'Collectware CRM & AI Lead Scraper (USA Client)',
+        subtitle: 'collectco.ai • AI Lead Generation • Debt Recovery CRM',
+        summary: 'QA automation and validation for a US-based debt collection CRM (collectco.ai) and an AI-powered leads management scraper system.',
+        tools: ['Playwright + Python', 'API Response QA', 'Jira', 'USA Agile Sync'],
+        scope: 'AI lead scraping pipelines, automated lead enrichment, virtual sales outreach workflows, and multi-tenant CRM agent dashboards.',
+        strategy: 'Validated AI scraper extraction accuracy, deduplication rules, and API response schemas using Playwright with Python; coordinated directly with US stakeholders.',
+        impact: 'Accelerated release velocity for US freelance sprints while preventing duplicate or malformed lead ingestion.'
+      },
+      {
+        id: 'fintech-portal',
+        category: 'fintech',
+        badge: 'USA Fintech Project',
+        badgeStyle: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+        icon: 'fa-building-columns',
+        title: 'Fintech Amount Collection & Consumer Portal',
+        subtitle: 'USA Consumer Self-Service • Payment Ledgers & Audit Trails',
+        summary: 'Security, payment ledger accuracy, audit-trail, and regression testing for financial collection workflows and customer self-service portals.',
+        tools: ['Use Case Design', 'SQL Audit Verification', 'Security & RBAC', 'Release Management'],
+        scope: 'Consumer self-service debt settlement, installment payment plans, payment gateway callbacks, receipt generation, and PII data masking.',
+        strategy: 'Authored comprehensive Use Cases and negative boundary tests for partial/full amount collections; cross-checked every transaction against SQL audit trails.',
+        impact: 'Protected financial ledger integrity and led seamless production cutovers as QA Lead & Release Manager.'
+      },
+      {
+        id: 'mobile-ecommerce-ads',
+        category: 'ecommerce',
+        badge: 'Mobile Commerce & Ads',
+        badgeStyle: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
+        icon: 'fa-mobile-screen-button',
+        title: 'Mobile E-Commerce & In-App Ads Verification',
+        subtitle: 'Android & iOS • National & International Clients',
+        summary: 'End-to-end mobile commerce testing plus ad-network integration, impression tracking, and monetization verification for national & international clients.',
+        tools: ['Selenium WebDriver', 'TestNG Priority', 'Android & iOS', 'Ad-SDK QA'],
+        scope: 'Multi-vendor product catalogs, cart & promo rules, payment checkouts, plus banner, interstitial, and rewarded video ad placements.',
+        strategy: 'Prioritized P0 checkout and ad-impression suites via TestNG; validated ad-network callbacks, click-through routing, and non-intrusive UI rendering.',
+        impact: 'Maximized ad-monetization tracking accuracy while maintaining frictionless mobile shopping conversions.'
+      }
+    ];
+
+    // ==========================================
+    // 3. RENDER 18 INDIVIDUAL ERP PRODUCT CARDS
+    // ==========================================
+    const erpGrid = document.getElementById('erp-grid');
+    const erpTabs = document.querySelectorAll('.erp-tab');
+
+    const accentStyles = {
+      indigo: {
+        iconBg: 'bg-indigo-500/15 border-indigo-500/35 text-indigo-400',
+        badge: 'text-indigo-300 border-indigo-500/30 bg-indigo-500/10'
+      },
+      emerald: {
+        iconBg: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-400',
+        badge: 'text-emerald-300 border-emerald-500/30 bg-emerald-500/10'
+      },
+      amber: {
+        iconBg: 'bg-amber-500/15 border-amber-500/35 text-amber-400',
+        badge: 'text-amber-300 border-amber-500/30 bg-amber-500/10'
+      },
+      cyan: {
+        iconBg: 'bg-cyan-500/15 border-cyan-500/35 text-cyan-400',
+        badge: 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10'
+      }
+    };
+
+    function renderErpModules(filter = 'all') {
+      if (!erpGrid) return;
+      erpGrid.innerHTML = '';
+      const filtered = filter === 'all' ? erpModules : erpModules.filter(m => m.category === filter);
+
+      filtered.forEach(mod => {
+        const style = accentStyles[mod.accent] || accentStyles.indigo;
+        const card = document.createElement('div');
+        card.className = 'glass-panel rounded-2xl p-5 flex flex-col justify-between group';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3.5">
+              <div class="w-11 h-11 rounded-xl border ${style.iconBg} flex items-center justify-center text-lg group-hover:scale-105 transition">
+                <i class="fa-solid ${mod.icon}"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${style.badge}">
+                  ${mod.category}
+                </span>
+                <span class="text-xs font-mono text-slate-500">#${mod.num}</span>
+              </div>
+            </div>
+            <h3 class="font-bold text-white text-base mb-2 group-hover:text-emerald-300 transition">${mod.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">${mod.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-indigo-500/15 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Individual Suite Verified</span>
+            <span class="text-slate-400">ERP Product</span>
+          </div>
+        `;
+        erpGrid.appendChild(card);
+      });
+    }
+
+    erpTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        erpTabs.forEach(b => {
+          b.className = 'erp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 hover:text-white border border-indigo-500/30 transition flex items-center gap-1.5';
+        });
+        btn.className = 'erp-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-500 to-emerald-500 text-slate-950 shadow-md transition flex items-center gap-1.5';
+        renderErpModules(btn.dataset.erpFilter);
+      });
+    });
+
+    // ==========================================
+    // 4. RENDER FLAGSHIP PROJECTS & CASE STUDY MODAL
+    // ==========================================
+    const projectsGrid = document.getElementById('projects-grid');
+    const projFilterBtns = document.querySelectorAll('.proj-filter-btn');
+
+    function renderProjects(filter = 'all') {
+      if (!projectsGrid) return;
+      projectsGrid.innerHTML = '';
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+      filtered.forEach(proj => {
+        const card = document.createElement('div');
+        card.className = 'glass-panel rounded-2xl p-6 flex flex-col justify-between cursor-pointer group';
+        card.onclick = () => openProjectModal(proj);
+
+        const toolsHtml = proj.tools.map(t => `<span class="px-2.5 py-1 rounded-lg bg-obsidian/90 border border-indigo-500/20 text-[11px] font-mono text-slate-300">${t}</span>`).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono border ${proj.badgeStyle} flex items-center gap-1.5">
+                <i class="fa-solid ${proj.icon}"></i> ${proj.badge}
+              </span>
+              <span class="w-8 h-8 rounded-lg bg-obsidian border border-indigo-500/25 flex items-center justify-center text-slate-400 group-hover:text-emerald-400 group-hover:border-emerald-400/50 transition">
+                <i class="fa-solid fa-expand text-xs"></i>
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition leading-snug">${proj.title}</h3>
+            <p class="text-xs font-mono text-indigo-300 mt-1 mb-3">${proj.subtitle}</p>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">${proj.summary}</p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-4">${toolsHtml}</div>
+            <div class="pt-3 border-t border-indigo-500/15 flex items-center justify-between text-xs font-semibold text-emerald-400">
+              <span>Inspect Case Study & Strategy</span>
+              <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+        `;
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    projFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        projFilterBtns.forEach(b => {
+          b.className = 'proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-300 border border-indigo-500/30 hover:text-white transition';
+        });
+        btn.className = 'proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-500 text-white transition';
+        renderProjects(btn.dataset.projFilter);
+      });
+    });
+
+    function openProjectModal(proj) {
+      const modal = document.getElementById('project-modal');
+      const content = document.getElementById('modal-content');
+      const toolsHtml = proj.tools.map(t => `<span class="px-3 py-1 rounded-lg bg-obsidian border border-indigo-500/30 text-xs font-mono text-emerald-300">${t}</span>`).join('');
+
+      content.innerHTML = `
+        <span class="px-3 py-1 rounded-full text-xs font-mono border ${proj.badgeStyle} inline-flex items-center gap-1.5">
+          <i class="fa-solid ${proj.icon}"></i> ${proj.badge}
+        </span>
+        <h3 class="text-2xl font-bold text-white mt-3">${proj.title}</h3>
+        <p class="text-xs font-mono text-indigo-300 mt-1">${proj.subtitle}</p>
+        
+        <div class="mt-5 space-y-4">
+          <div class="p-4 rounded-xl bg-obsidian/85 border border-indigo-500/20">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-crosshairs"></i> Project Scope
+            </h4>
+            <p class="text-sm text-slate-300 leading-relaxed">${proj.scope}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/85 border border-emerald-500/20">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-flask-vial"></i> Testing Strategy & Execution
+            </h4>
+            <p class="text-sm text-slate-300 leading-relaxed">${proj.strategy}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian/85 border border-amber-500/20">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-amber-400 mb-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-chart-line"></i> Business Impact Delivered
+            </h4>
+            <p class="text-sm text-slate-300 leading-relaxed">${proj.impact}</p>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="text-xs font-mono text-slate-400 mb-2">Tools & Stack Used:</div>
+          <div class="flex flex-wrap gap-2">${toolsHtml}</div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+
+    // ==========================================
+    // 5. EMAIL EDIT, CLIPBOARD & WHATSAPP INQUIRY
+    // ==========================================
+    function openEditContactModal() {
+      document.getElementById('input-email').value = document.getElementById('display-email').innerText;
+      const modal = document.getElementById('edit-contact-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditContactModal() {
+      const modal = document.getElementById('edit-contact-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('edit-contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newEmail = document.getElementById('input-email').value.trim();
+      if (newEmail) {
+        const displayEl = document.getElementById('display-email');
+        const cardEl = document.getElementById('contact-card-email');
+        if (displayEl) displayEl.innerText = newEmail;
+        if (cardEl) {
+          cardEl.innerText = newEmail;
+          cardEl.setAttribute('href', 'mailto:' + newEmail);
+        }
+      }
+      closeEditContactModal();
+      showToast('Gmail address updated!');
+    });
+
+    function copyText(text, message) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(message);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').innerText = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    // Send Inquiry directly to WhatsApp (03211708428)
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value.trim();
+      const service = document.getElementById('inq-service').value;
+      const msg = document.getElementById('inq-msg').value.trim();
+      const fullText = `Hello Muhammad Asfand Yar Khan,%0A*Name:* ${encodeURIComponent(name)}%0A*Inquiry Area:* ${encodeURIComponent(service)}%0A*Message:* ${encodeURIComponent(msg)}`;
+      window.open(`https://wa.me/923211708428?text=${fullText}`, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp chat with your message!');
+    });
+
+    function copyFormattedInquiry() {
+      const name = document.getElementById('inq-name').value.trim() || 'Prospective Client';
+      const service = document.getElementById('inq-service').value;
+      const msg = document.getElementById('inq-msg').value.trim() || 'Interested in discussing SQA / ERP / Content services.';
+      const formatted = `To: Muhammad Asfand Yar Khan (+92 321 1708428)\nFrom: ${name}\nService: ${service}\nMessage: ${msg}`;
+      copyText(formatted, 'Formatted inquiry copied to clipboard!');
+    }
+
+    // ==========================================
+    // 6. TYPEWRITER, COUNTERS, GLOW CURSOR & REVEAL
+    // ==========================================
+    const roles = [
+      'Senior SQA Engineer & QA Lead',
+      'ERP Domain & Finance QA Expert',
+      'Playwright & Python Automation Architect',
+      'AI Prompt Engineer & Release Manager',
+      'API, Database & Mobile QA Specialist',
+      'Digital Content Writer'
+    ];
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let isDeleting = true;
+    let typewriterStarted = false;
+
+    function startTypewriter() {
+      if (typewriterStarted) return;
+      const typedEl = document.getElementById('typed-role');
+      if (!typedEl) return;
+      typewriterStarted = true;
+
+      function typeLoop() {
+        const current = roles[roleIdx];
+        if (isDeleting) {
+          charIdx = Math.max(0, charIdx - 1);
+          typedEl.textContent = current.substring(0, charIdx);
+        } else {
+          charIdx = Math.min(current.length, charIdx + 1);
+          typedEl.textContent = current.substring(0, charIdx);
+        }
+
+        let speed = isDeleting ? 35 : 65;
+        if (!isDeleting && charIdx === current.length) {
+          speed = 2000;
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          speed = 350;
+        }
+        setTimeout(typeLoop, speed);
+      }
+
+      // Pause briefly on the initial visible title before cycling
+      setTimeout(typeLoop, 1800);
+    }
+
+    let countersAnimated = false;
+    function animateCounters() {
+      if (countersAnimated) return;
+      const counters = document.querySelectorAll('.counter');
+      if (!counters.length) return;
+      countersAnimated = true;
+
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
+        const suffix = counter.getAttribute('data-suffix') || '+';
+        const duration = 1400; // ms
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease-out cubic for smooth deceleration
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentVal = Math.round(eased * target);
+
+          if (progress < 1) {
+            counter.textContent = currentVal.toLocaleString('en-US') + suffix;
+            requestAnimationFrame(step);
+          } else {
+            counter.textContent = target.toLocaleString('en-US') + suffix;
+          }
+        }
+
+        counter.textContent = '0' + suffix;
+        requestAnimationFrame(step);
+      });
+    }
+
+    // Interactive Ambient Glow Cursor
+    const cursorGlow = document.getElementById('cursor-glow');
+    window.addEventListener('mousemove', (e) => {
+      if (cursorGlow) {
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+      }
+    });
+
+    // Scroll Reveal Observer
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+    }
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // Rock-solid initialization (handles both before and after DOMContentLoaded)
+    function initPortfolio() {
+      try {
+        renderErpModules('all');
+        renderProjects('all');
+        startTypewriter();
+        animateCounters();
+      } catch (err) {
+        console.error('Portfolio initialization warning:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortfolio);
+    } else {
+      initPortfolio();
+    }
+
+    // Safety fallback to ensure counters & typewriter never stall
+    window.addEventListener('load', () => {
+      startTypewriter();
+      animateCounters();
+    });
+  </script>
+</body>
+</html>
